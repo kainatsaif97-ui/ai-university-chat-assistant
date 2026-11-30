@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat Assistant for University Information</title>
+<style>
+:root{
+  --bg-1:#07111f;
+  --bg-2:#10243c;
+  --panel:#0e1d30cc;
+  --panel-strong:#122744;
+  --panel-soft:#1a3151;
+  --line:#2b4468;
+  --text:#eaf1ff;
+  --muted:#a6bad6;
+  --accent:#5dd1ff;
+  --accent-2:#7c9cff;
+  --accent-3:#9af2c7;
+  --bot:#142a44;
+  --user:#2c6dff;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",Tahoma,Verdana,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(93,209,255,.22), transparent 28%),
+    radial-gradient(circle at right 20%, rgba(124,156,255,.18), transparent 24%),
+    linear-gradient(135deg,var(--bg-1),var(--bg-2));
+}
+
+button,input{font:inherit}
+button{
+  border:0;
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+
+.app{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:18px;
+  padding:18px;
+}
+
+.sidebar,.main{
+  background:linear-gradient(180deg,var(--panel),rgba(10,20,35,.72));
+  border:1px solid rgba(164,192,231,.14);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.sidebar{
+  border-radius:28px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-mark{
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  background:linear-gradient(145deg,rgba(93,209,255,.2),rgba(124,156,255,.3));
+  border:1px solid rgba(181,217,255,.2);
+}
+
+.brand h1{
+  margin:0;
+  font-size:1.05rem;
+  line-height:1.15;
+}
+
+.brand p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.panel{
+  background:rgba(10,20,35,.34);
+  border:1px solid rgba(164,192,231,.1);
+  border-radius:18px;
+  padding:16px;
+}
+
+.panel h2,.panel h3{
+  margin:0 0 10px;
+  font-size:.96rem;
+  color:#f3f7ff;
+}
+
+.panel p{
+  margin:0;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.55;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.stat{
+  padding:14px;
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.stat strong{
+  display:block;
+  font-size:1.1rem;
+  margin-bottom:4px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+.side-actions{
+  display:grid;
+  gap:10px;
+}
+
+.side-actions button{
+  width:100%;
+  text-align:left;
+  padding:13px 14px;
+  border-radius:14px;
+  color:var(--text);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  border:1px solid rgba(180,210,255,.12);
+}
+
+.side-actions button:hover{
+  background:linear-gradient(180deg,rgba(93,209,255,.18),rgba(93,209,255,.08));
+  border-color:rgba(93,209,255,.34);
+}
+
+.main{
+  border-radius:28px;
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+
+.hero{
+  padding:24px 26px 18px;
+  border-bottom:1px solid rgba(164,192,231,.12);
+  background:
+    linear-gradient(90deg,rgba(93,209,255,.12),transparent 40%),
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+}
+
+.hero-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.hero h2{
+  margin:0;
+  font-size:clamp(1.4rem,2vw,2rem);
+  letter-spacing:0;
+}
+
+.hero .subtitle{
+  margin:8px 0 0;
+  max-width:62ch;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  color:#dff7ff;
+  background:rgba(93,209,255,.12);
+  border:1px solid rgba(93,209,255,.22);
+  font-size:.88rem;
+  white-space:nowrap;
+}
+
+.status::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent-3);
+  box-shadow:0 0 0 6px rgba(154,242,199,.12);
+}
+
+.toolbar{
+  padding:14px 26px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  border-bottom:1px solid rgba(164,192,231,.12);
+}
+
+.chip{
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(180,210,255,.12);
+  color:var(--text);
+}
+
+.chip:hover{background:rgba(93,209,255,.14)}
+
+.chat{
+  padding:22px 24px 0;
+  overflow:auto;
+}
+
+.message{
+  max-width:min(72ch,72%);
+  margin:0 0 14px;
+  padding:14px 16px;
+  border-radius:20px;
+  border:1px solid transparent;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+  animation:fadeUp .22s ease both;
+}
+
+.message .meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:10px;
+  color:rgba(234,241,255,.72);
+  font-size:.76rem;
+}
+
+.message .text{
+  white-space:pre-wrap;
+  line-height:1.55;
+}
+
+.message.bot{
+  background:linear-gradient(180deg,rgba(20,42,68,.96),rgba(18,33,53,.94));
+  border-color:rgba(180,210,255,.12);
+}
+
+.message.user{
+  margin-left:auto;
+  background:linear-gradient(180deg,rgba(44,109,255,.96),rgba(34,87,219,.95));
+  border-color:rgba(255,255,255,.09);
+}
+
+.message.system{
+  max-width:100%;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  color:var(--muted);
+  background:transparent;
+  border:1px dashed rgba(180,210,255,.14);
+  box-shadow:none;
+}
+
+.composer{
+  padding:18px 24px 24px;
+  display:grid;
+  gap:12px;
+  border-top:1px solid rgba(164,192,231,.12);
+  background:linear-gradient(180deg,rgba(7,17,31,0),rgba(7,17,31,.22));
+}
+
+.composer-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.composer input{
+  flex:1;
+  min-width:0;
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid rgba(180,210,255,.14);
+  background:rgba(8,16,28,.78);
+  color:var(--text);
+  outline:none;
+}
+
+.composer input::placeholder{color:#90a5c2}
+.composer input:focus{
+  border-color:rgba(93,209,255,.55);
+  box-shadow:0 0 0 4px rgba(93,209,255,.12);
+}
+
+.send{
+  padding:15px 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#08111e;
+  font-weight:700;
+  min-width:110px;
+}
+
+.send:hover{box-shadow:0 12px 26px rgba(93,209,255,.22)}
+
+.footer-note{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+.typing{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:9px 12px;
+  border-radius:999px;
+  border:1px solid rgba(180,210,255,.12);
+  background:rgba(255,255,255,.05);
+}
+
+.typing span{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent-3);
+  animation:blink 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes blink{
+  0%,80%,100%{transform:translateY(0);opacity:.35}
+  40%{transform:translateY(-2px);opacity:1}
+}
+
+@media (max-width: 980px){
+  .app{grid-template-columns:1fr}
+  .sidebar{order:2}
+  .main{order:1;min-height:72vh}
+}
+
+@media (max-width: 720px){
+  .app{padding:10px;gap:10px}
+  .sidebar,.main{border-radius:22px}
+  .hero,.toolbar,.chat,.composer{padding-left:16px;padding-right:16px}
+  .hero-top{flex-direction:column}
+  .message{max-width:100%}
+  .composer-row{flex-direction:column}
+  .send{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🎓</div>
+      <div>
+        <h1>University Bot</h1>
+        <p>Admissions, fees, scholarships, and exam guidance</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Quick Overview</h2>
+      <div class="stats">
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Always ready to help</span>
+        </div>
+        <div class="stat">
+          <strong>5 sec</strong>
+          <span>Typical reply time</span>
+        </div>
+        <div class="stat">
+          <strong>8+</strong>
+          <span>Common topics</span>
+        </div>
+        <div class="stat">
+          <strong>Local</strong>
+          <span>Works offline in browser</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Helpful Topics</h3>
+      <p>Use the preset prompts for a quick start, or ask your own question about university life.</p>
+    </div>
+
+    <div class="side-actions">
+      <button type="button" data-topic="Admissions information">Admissions</button>
+      <button type="button" data-topic="Fee structure">Fees</button>
+      <button type="button" data-topic="Scholarships">Scholarships</button>
+      <button type="button" data-topic="Exam schedule">Exams</button>
+      <button type="button" id="clearChat">Clear Chat</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h2>AI Chat Assistant for University Information</h2>
+          <p class="subtitle">A cleaner, faster student support experience for the questions people ask most often. Ask about admissions, fees, programs, scholarship options, or exam schedules.</p>
+        </div>
+        <div class="status">Online and ready</div>
+      </div>
+    </section>
+
+    <div class="toolbar" aria-label="Suggested prompts">
+      <button class="chip" type="button" data-topic="What is the admission deadline?">Admission deadline</button>
+      <button class="chip" type="button" data-topic="How much is the fee per semester?">Semester fees</button>
+      <button class="chip" type="button" data-topic="Are scholarships available?">Scholarships</button>
+      <button class="chip" type="button" data-topic="Which courses are offered?">Programs offered</button>
+    </div>
+
+    <section class="chat" id="chat" aria-live="polite" aria-label="Conversation history"></section>
+
+    <footer class="composer">
+      <div class="composer-row">
+        <input id="input" type="text" placeholder="Ask about admissions, fees, exams, or courses..." autocomplete="off">
+        <button class="send" id="sendBtn" type="button">Send</button>
+      </div>
+      <div class="footer-note">
+        <span id="statusText">Tip: press Enter to send a message.</span>
+        <span class="typing" id="typing" hidden><span></span><span></span><span></span></span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+const clearBtn = document.getElementById('clearChat');
+const typing = document.getElementById('typing');
+const statusText = document.getElementById('statusText');
+const STORAGE_KEY = 'uniChatV2';
+
+let messages = [];
+
+function escapeHTML(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function formatTime(date = new Date()) {
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function renderMessages() {
+  chat.innerHTML = messages.map((message) => {
+    const safeText = escapeHTML(message.text);
+    const meta = message.role === 'system'
+      ? ''
+      : `<div class="meta"><span>${message.role === 'user' ? 'You' : 'University Bot'}</span><span>${message.time}</span></div>`;
+
+    return `
+      <article class="message ${message.role}">
+        <div class="text">${safeText}</div>
+        ${meta}
+      </article>
+    `;
+  }).join('');
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function persistChat() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+}
+
+function addMessage(text, role) {
+  messages.push({ text, role, time: formatTime() });
+  renderMessages();
+  persistChat();
+}
+
+async function botReply(question) {
+  typing.hidden = false;
+  statusText.textContent = 'Thinking about the best answer...';
+
+  try {
+    const response = await fetch('/get_response', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: question })
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    typing.hidden = true;
+    statusText.textContent = 'Tip: press Enter to send a message.';
+    addMessage(data.reply || 'Please contact university administration for the latest details.', 'bot');
+  } catch (err) {
+    typing.hidden = true;
+    statusText.textContent = 'Tip: press Enter to send a message.';
+    addMessage('Please contact university administration for the latest details.', 'bot');
+  }
+}
+
+async function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+  await botReply(text);
+}
+
+async function quickAsk(text) {
+  input.value = text;
+  await sendMessage();
+}
+
+function resetChat() {
+  messages = [];
+  localStorage.removeItem(STORAGE_KEY);
+  renderMessages();
+  addMessage('Hello! Ask me anything about university admissions, fees, courses, or exams.', 'bot');
+}
+
+document.querySelectorAll('[data-topic]').forEach((button) => {
+  button.addEventListener('click', () => quickAsk(button.dataset.topic));
+});
+
+sendBtn.addEventListener('click', sendMessage);
+clearBtn.addEventListener('click', resetChat);
+input.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    sendMessage();
+  }
+});
+
+const savedMessages = localStorage.getItem(STORAGE_KEY);
+if (savedMessages) {
+  try {
+    messages = JSON.parse(savedMessages) || [];
+  } catch {
+    messages = [];
+  }
+}
+
+if (!messages.length) {
+  addMessage('Hello! Ask me anything about university admissions, fees, courses, or exams.', 'bot');
+} else {
+  renderMessages();
+}
+</script>
+</body>
+</html>
