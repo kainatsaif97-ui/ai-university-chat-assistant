@@ -1,0 +1,533 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Assalam o Alaikum",
+        "Hey",
+        "Greetings",
+        "Good morning",
+        "Is anyone there?"
+      ],
+      "responses": [
+        "Hello! Welcome to the University of Education AI Information Portal. How can I assist you today?",
+        "Walaikum Assalam! I am here to assist you with information regarding the UE D.G. Khan campus. What would you like to know?",
+        "Greetings! If you need assistance with admissions, fee structures, or faculty details, please feel free to ask."
+      ]
+    },
+    {
+      "tag": "campus_profile",
+      "patterns": [
+        "tell me about DGK campus",
+        "university location",
+        "where is the campus?",
+        "who is the principal?",
+        "facilities in dgk campus",
+        "contact and email",
+        "location of university"
+      ],
+      "responses": [
+        "The University of Education, D.G. Khan Campus, is located on Kangan Road. The current Principal is Zahid Usman. The campus features separate hostels for male and female students, state-of-the-art computer laboratories, and a central library. Contact: +92-64-9260384 or email principaldgk@ue.edu.pk."
+      ]
+    },
+    {
+      "tag": "department_general",
+      "patterns": [
+        "tell me about departments",
+        "list of all departments",
+        "departments",
+        "courses",
+        "which departments are offered",
+        "courses available in dgk",
+        "which programs are offered?",
+        "departments and degrees"
+      ],
+      "responses": [
+        "The campus has departments for Botany, Chemistry, Economics & Business Admin, Education, English, Information Sciences, Mathematics, Physics, and Zoology. Which specific department or course would you like to know more about?"
+      ]
+    },
+    {
+      "tag": "fee_general",
+      "patterns": [
+        "fee structure",
+        "what are the fees?",
+        "tell me about charges",
+        "how much is the fee?",
+        "fee details",
+        "university charges"
+      ],
+      "responses": [
+        "I can provide detailed fee structures for all programs. Which specific department are you interested in (e.g., IT, BBA, Sciences, or Education)?"
+      ]
+    },
+    {
+      "tag": "fee_it_cs",
+      "patterns": [
+        "BSCS fee",
+        "BSIT fee",
+        "IT fee",
+        "computer science charges",
+        "IT morning evening fee",
+        "fee of it",
+        "information science fee structure",
+        "cs fee"
+      ],
+      "responses": [
+        "The fee for the Information Sciences Department (BS IT/CS) is:\n- Morning: 1st Semester ~Rs. 33,061; subsequent semesters ~Rs. 25,061.\n- Evening: 1st Semester ~Rs. 49,033; subsequent semesters ~Rs. 41,033."
+      ]
+    },
+    {
+      "tag": "fee_botany",
+      "patterns": [
+        "Botany fee",
+        "BS Botany charges",
+        "how much is botany fee?",
+        "botany morning evening fee"
+      ],
+      "responses": [
+        "Botany Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_chemistry",
+      "patterns": [
+        "Chemistry fee",
+        "BS Chemistry charges",
+        "chemistry department fee",
+        "fee for chemistry"
+      ],
+      "responses": [
+        "Chemistry Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_physics",
+      "patterns": [
+        "Physics fee",
+        "BS Physics charges",
+        "physics department fee",
+        "fee of physics"
+      ],
+      "responses": [
+        "Physics Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_zoology",
+      "patterns": [
+        "Zoology fee",
+        "BS Zoology charges",
+        "zoology department fee",
+        "fee for zoology"
+      ],
+      "responses": [
+        "Zoology Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_mathematics",
+      "patterns": [
+        "Mathematics fee",
+        "Maths fee",
+        "BS Math charges",
+        "math department fee"
+      ],
+      "responses": [
+        "Mathematics Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_english",
+      "patterns": [
+        "English fee",
+        "BS English charges",
+        "english department fee",
+        "fee for english"
+      ],
+      "responses": [
+        "English Department Fees:\n- Morning: 1st Semester ~Rs. 25,350; subsequent semesters ~Rs. 17,350.\n- Evening: 1st Semester ~Rs. 37,059; subsequent semesters ~Rs. 29,059."
+      ]
+    },
+    {
+      "tag": "fee_bba",
+      "patterns": [
+        "BBA fee",
+        "business administration charges",
+        "management sciences fee",
+        "BBA morning evening"
+      ],
+      "responses": [
+        "BBA Program Fees:\n- Morning: 1st Semester ~Rs. 27,539; subsequent semesters ~Rs. 19,539.\n- Evening: 1st Semester ~Rs. 41,454; subsequent semesters ~Rs. 33,454."
+      ]
+    },
+    {
+      "tag": "fee_education",
+      "patterns": [
+        "B.Ed fee",
+        "Education department charges",
+        "BEd hons fee",
+        "teacher training fee",
+        "education fee structure"
+      ],
+      "responses": [
+        "B.Ed (Hons) / Education Department Fees:\n- Morning: 1st Semester ~Rs. 20,218; subsequent semesters ~Rs. 12,218."
+      ]
+    },
+    {
+      "tag": "fee_grad_phd",
+      "patterns": [
+        "MS fee",
+        "MPhil fee",
+        "PhD charges",
+        "thesis fee",
+        "postgraduate fees"
+      ],
+      "responses": [
+        "MS/MPhil: Morning ~Rs. 43,327; Evening ~Rs. 57,242.\nPhD: Morning ~Rs. 54,638; Evening ~Rs. 75,131.\nNote: Thesis fees (MPhil Rs. 20,000 / PhD Rs. 100,000) are charged separately."
+      ]
+    },
+    {
+      "tag": "faculty_general",
+      "patterns": [
+        "Who are the faculty members?",
+        "detail of focal person",
+        "faculty staff",
+        "teachers list",
+        "faculty",
+        "Who is the focal person?",
+        "department staff",
+        "list of teachers"
+      ],
+      "responses": [
+        "Which department's faculty staff or focal person would you like to know about? (e.g., Education, IT, Math, Chemistry)"
+      ]
+    },
+    {
+      "tag": "faculty_information_sciences",
+      "patterns": [
+        "IT faculty",
+        "Information Sciences head",
+        "focal person of Information Sciences",
+        "IT department faculty",
+        "Mr. Muhammad Umar Farooq",
+        "IT focal person",
+        "information science focal person",
+        "who is IT focal person?"
+      ],
+      "responses": [
+        "The focal person for the Department of Information Sciences (BS CS, BS IT) is Mr. Muhammad Umar Farooq (Lecturer). Faculty members include Mudasir Dilawar, Waqas Babar, Mr Kashif Azhar, Mr Ghulam Yaseen, and Mubbarra Samreen."
+      ]
+    },
+    {
+      "tag": "faculty_chemistry",
+      "patterns": [
+        "Chemistry faculty",
+        "Dr. Muhammad Saleem",
+        "focal person of chemistry",
+        "chemistry department focal person",
+        "head of chemistry department",
+        "who is chemistry focal person?"
+      ],
+      "responses": [
+        "The focal person for the Department of Chemistry (BS, MS/MPhil) is Dr. Muhammad Saleem (Associate Professor)."
+      ]
+    },
+    {
+      "tag": "faculty_botany",
+      "patterns": [
+        "Botany head",
+        "Dr. Muhammad Tajammal Khan",
+        "Botany faculty",
+        "focal person of botany",
+        "botany department lead",
+        "who is botany focal person?"
+      ],
+      "responses": [
+        "The coordinator and focal person for the Department of Botany (BS, MS/MPhil) is Dr. Muhammad Tajammal Khan."
+      ]
+    },
+    {
+      "tag": "faculty_zoology",
+      "patterns": [
+        "Zoology faculty",
+        "focal person of zoology",
+        "who is zoology head?",
+        "zoology department focal person",
+        "head of zoology"
+      ],
+      "responses": [
+        "The focal person for the Department of Zoology is Dr. Muhammad Sarwar (Assistant Professor)."
+      ]
+    },
+    {
+      "tag": "faculty_physics",
+      "patterns": [
+        "Physics faculty",
+        "focal person of physics",
+        "who is physics head?",
+        "physics department focal person",
+        "physics lead"
+      ],
+      "responses": [
+        "The focal person for the Department of Physics is Dr. Muhammad Ayub (Assistant Professor)."
+      ]
+    },
+    {
+      "tag": "faculty_math",
+      "patterns": [
+        "Mathematics faculty",
+        "focal person of math",
+        "maths head",
+        "mathematics department lead",
+        "math focal person",
+        "who is math focal person?"
+      ],
+      "responses": [
+        "The focal person for the Department of Mathematics is Dr. Muhammad Ibrahim (Assistant Professor)."
+      ]
+    },
+    {
+      "tag": "faculty_english",
+      "patterns": [
+        "English faculty",
+        "English department head",
+        "focal person of english",
+        "who is leading english department?",
+        "english focal person"
+      ],
+      "responses": [
+        "The focal person for the Department of English (BS, MPhil) is Mr. Muhammad Jamil (Lecturer)."
+      ]
+    },
+    {
+      "tag": "faculty_education",
+      "patterns": [
+        "Education faculty",
+        "Dr. Farzana Yousaf",
+        "Education department head",
+        "focal person of education",
+        "B.Ed department lead",
+        "education focal person",
+        "who is focal person of education?"
+      ],
+      "responses": [
+        "The focal person for the Department of Education (B.Ed, MPhil) is Dr. Farzana Yousaf (Assistant Professor)."
+      ]
+    },
+    {
+      "tag": "faculty_bba_eco",
+      "patterns": [
+        "BBA faculty",
+        "Economics faculty",
+        "focal person of BBA",
+        "economics head",
+        "BBA focal person",
+        "economics focal person",
+        "who is BBA focal person?"
+      ],
+      "responses": [
+        "For BBA and Economics, the focal person is Mr. Muhammad Imtiaz (Lecturer)."
+      ]
+    },
+    {
+      "tag": "scholarships_all",
+      "patterns": [
+        "scholarship details",
+        "financial aid",
+        "available scholarships",
+        "how to get scholarship"
+      ],
+      "responses": [
+        "UE offers Merit Scholarships (Rs. 22.0 million allocated), Need-Based Scholarships (for those with household income <15,000 PKR), PEEF Scholarships, and Pak Canada Debt Swap Project (PCDSP) for teachers. Which scholarship would you like to hear about specifically?"
+      ]
+    },
+    {
+      "tag": "scholarship_merit",
+      "patterns": [
+        "merit scholarship",
+        "100% tuition fee waiver",
+        "internal Merit Scholarships",
+        "scholarship for toppers"
+      ],
+      "responses": [
+        "The UE Internal Merit Scholarship provides a 100% tuition fee waiver to the top 3 students of each program based on CGPA. No formal application is required."
+      ]
+    },
+    {
+      "tag": "scholarship_peef",
+      "patterns": [
+        "PEEF scholarship",
+        "punjab endowment fund criteria",
+        "income limit for PEEF"
+      ],
+      "responses": [
+        "Eligibility for PEEF: Punjab Domicile, 60% marks in previous degree, and monthly parental income ≤ Rs. 60,000. Special quotas exist for orphans and children of Grade 1-4 employees."
+      ]
+    },
+    {
+      "tag": "scholarship_hec",
+      "patterns": [
+        "HEC need based",
+        "BISP scholarship",
+        "HEC Need-Based",
+        "scholarship with stipend",
+        "hec financial aid"
+      ],
+      "responses": [
+        "The HEC Need-Based / BISP scholarship provides full tuition coverage along with a monthly stipend of approximately Rs. 4,000."
+      ]
+    },
+    {
+      "tag": "admission_criteria",
+      "patterns": [
+        "admission eligibility",
+        "criteria for BS",
+        "marks criteria",
+        "percantage required",
+        "entry test for MS PhD",
+        "how is merit calculated?",
+        "admission criteria",
+        "what is admission criteria",
+        "criteria for admission",
+        "admission eligibility criteria",
+        "eligibility criteria",
+        "what are the admission requirements"
+      ],
+      "responses": [
+        "For BS Programs: Minimum 50% aggregate in FA/FSc/ICS/DAE. For MS/MPhil: Minimum 2.00/4.00 CGPA (semester) or 50% (annual). Note: For postgraduate programs, only UE Entry Test or HAT scores are accepted; NTS GAT is NOT accepted for Spring 2026."
+      ]
+    },
+    {
+      "tag": "admission_dates",
+      "patterns": [
+        "admission dates",
+        "last date to apply",
+        "admissions detail",
+        "when do classes start?",
+        "admission schedule",
+        "admission deadline",
+        "what is the admission deadline",
+        "when is the admission deadline",
+        "last date for admission",
+        "deadline for admission",
+        "admission closing date",
+        "when does admission close",
+        "admission last date"
+      ],
+      "responses": [
+        "Spring 2026 admissions are now closed. Fall 2026 admissions are expected to open in August. Please check the official portal regularly for the advertisement."
+      ]
+    },
+    {
+      "tag": "admission_documents",
+      "patterns": [
+        "required documents",
+        "documents for admission",
+        "what to bring for admission?",
+        "form submission certificates"
+      ],
+      "responses": [
+        "For admission, you need 3 sets of attested copies of: Matric & Inter result cards, CNIC/B-Form, Domicile, 4 blue-background photos, and a Character Certificate. Visit: https://ue.edu.pk/admissions"
+      ]
+    },
+    {
+      "tag": "date_sheet",
+      "patterns": [
+        "date_sheet",
+        "exam timing",
+        "paper timing",
+        "datesheet",
+        "exam schedule",
+        "when is the date sheet coming?",
+        "time table for exams"
+      ],
+      "responses": [
+        "The university provides the date sheet shortly before exams. It will be displayed on the departmental notice board."
+      ]
+    },
+    {
+      "tag": "exams_results",
+      "patterns": [
+        "check result",
+        "exam results",
+        "semester result",
+        "where is my result?"
+      ],
+      "responses": [
+        "You can check your semester results officially through the UE Student Portal: https://web.ue.edu.pk/student/login"
+      ]
+    },
+    {
+      "tag": "university_website",
+      "patterns": [
+        "official website",
+        "university portal",
+        "dgk campus website",
+        "I need more information",
+        "more details"
+      ],
+      "responses": [
+        "For detailed information and latest updates, visit: https://ue.edu.pk/campus/dgkhan"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Thanks",
+        "Allah Hafiz",
+        "Thank you for the help"
+      ],
+      "responses": [
+        "You're welcome! I'm glad I could help. Goodbye!",
+        "Take care! Allah Hafiz! Wishing you a productive day ahead."
+      ]
+    },
+    {
+      "tag": "lms_help",
+      "patterns": [
+        "how to login to lms",
+        "student portal",
+        "forget lms password",
+        "how to check fee challan on lms",
+        "portal login issues",
+        "where to find my roll number slip",
+        "online portal help"
+      ],
+      "responses": [
+        "You can access the UE Student Portal at https://web.ue.edu.pk/student/login. Use your roll number as the username. For password resets or login issues, please visit the IT office or contact your department's focal person.",
+        "The LMS (Learning Management System) allows you to download fee challans, view your results, and check your attendance. If you are a new student, your default password is usually provided by the registrar's office."
+      ]
+    },
+    {
+      "tag": "out_of_scope",
+      "patterns": [
+        "general knowledge",
+        "weather",
+        "current affairs",
+        "tell me a joke",
+        "who is the prime minister?",
+        "sports news",
+        "what is 2+2",
+        "what is the weather today",
+        "who won the match",
+        "tell me a story",
+        "random words",
+        "blah blah blah",
+        "something random",
+        "test test test",
+        "gibberish",
+        "unknown query",
+        "what is the capital of France",
+        "how to cook rice"
+      ],
+      "responses": [
+        "I apologize, but my expertise is strictly limited to university-related information. I cannot assist with general knowledge or off-topic queries."
+      ]
+    }
+  ]
+}
